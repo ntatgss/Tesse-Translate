@@ -1,0 +1,2 @@
+# Optional: Linux x86_64 / macOS ARM64, Python 3.12+
+tinyasr==0.2.0

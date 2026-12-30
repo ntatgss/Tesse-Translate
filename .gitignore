@@ -1,0 +1,41 @@
+# Environment and private machine settings
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python, Rust and PyInstaller output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+/build/
+/dist/
+target/
+*.spec
+*.exe
+*.dll
+*.pyd
+*.log
+
+# Runtime assets, downloads and recordings
+/models/
+/voice/
+*.onnx
+*.onnx.data
+*.bin
+*.tzf
+*.npz
+*.argosmodel
+*.zip
+*.tar.bz2
+*.gz
+*.part
+*.wav
+*.pcm

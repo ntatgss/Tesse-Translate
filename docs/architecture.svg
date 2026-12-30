@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 762" width="1120" height="762" role="img" aria-labelledby="title desc">
+<title id="title">Kiến trúc Tesse Translate trên Windows</title>
+<desc id="desc">Trình duyệt lưu lịch sử cục bộ, gọi máy chủ Python qua loopback. Ba nhánh nhận dạng, dịch và đọc dùng mô hình trên máy. Chỉ bước chuẩn bị và cài gói cần tải dữ liệu từ bên ngoài.</desc>
+<defs>
+  <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#387468"/></marker>
+  <marker id="gold" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#995d18"/></marker>
+  <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#183e39}
+    .k{font-size:15px;font-weight:700;letter-spacing:1.7px;fill:#246758}
+    .h{font-size:23px;font-weight:700}
+    .s{font-size:18px;fill:#415b58}
+    .code{font-family:Consolas,monospace;font-size:17px;fill:#145a50}
+    .card{fill:#fff;stroke:#adcfc4;stroke-width:1.5}
+    .edge{fill:none;stroke:#387468;stroke-width:2;marker-end:url(#tip)}
+    .both{marker-start:url(#tip)}
+    .white{fill:#fff}
+  </style>
+</defs>
+<rect width="1120" height="762" rx="20" fill="#f3f8f6"/>
+<text x="34" y="41" class="k">TESSE TRANSLATE   /   WINDOWS X64</text>
+<text x="1085" y="41" text-anchor="end" class="k">XỬ LÝ TRÊN CPU</text>
+<rect class="card" x="34" y="65" width="665" height="101" rx="14"/>
+<g fill="none" stroke="#167060" stroke-width="2.8">
+ <rect x="60" y="94" width="51" height="41" rx="6"/><path d="M60 107h51m-44-6h4m5 0h4m5 0h4m-18 21 7-6m-7 6 7 6m20-6-7-6m7 6-7 6"/>
+</g>
+<text x="135" y="106" class="h">Trình duyệt</text>
+<text x="135" y="137" class="s">Nhập văn bản · Thu âm · Dịch · Nghe lại</text>
+<path class="edge both" d="M705 115h58"/>
+<rect class="card" x="769" y="65" width="317" height="101" rx="14"/>
+<text x="792" y="106" class="h">localStorage</text>
+<text x="792" y="137" class="s">Lịch sử · Đã lưu · Giọng đọc</text>
+<path class="edge both" d="M366 172v49"/>
+<text x="388" y="203" class="code">HTTP  ·  127.0.0.1:8765  ·  JSON / WAV</text>
+<rect x="34" y="227" width="1052" height="92" rx="14" fill="#125c53"/>
+<text x="60" y="265" class="h white">Máy chủ Python</text>
+<text x="60" y="294" class="s white">app.py · ThreadingHTTPServer</text>
+<path d="M439 245v56" stroke="#59968b"/>
+<text x="470" y="264" class="s white">Kiểm tra Host và Origin · Phục vụ giao diện web</text>
+<text x="470" y="293" class="code white">GET /api/status     POST /api/install</text>
+<path class="edge both" d="M202 325v49"/><path class="edge both" d="M560 325v49"/><path class="edge both" d="M918 325v49"/>
+<g transform="translate(34,380)">
+ <rect class="card" width="336" height="239" rx="14"/>
+ <text x="23" y="37" class="k">STT   /   NHẬN DẠNG</text>
+ <text x="23" y="73" class="code">POST /api/voice</text>
+ <text x="23" y="109" class="h">TinyASR</text>
+ <text x="23" y="141" class="s">Rust · TinyLID · Silero VAD</text>
+ <text x="23" y="170" class="s">WAV 16 kHz → Văn bản</text>
+ <path d="M23 189h290" stroke="#cfe3dc"/>
+ <text x="23" y="219" class="code">voice/tesse-voice.exe</text>
+</g>
+<g transform="translate(392,380)">
+ <rect class="card" width="336" height="239" rx="14"/>
+ <text x="23" y="37" class="k">MT   /   DỊCH VĂN BẢN</text>
+ <text x="23" y="73" class="code">POST /api/translate</text>
+ <text x="23" y="109" class="h">CTranslate2</text>
+ <text x="23" y="141" class="s">SentencePiece hoặc BPE</text>
+ <text x="23" y="170" class="s">Dịch thẳng hoặc qua tiếng Anh</text>
+ <path d="M23 189h290" stroke="#cfe3dc"/>
+ <text x="23" y="219" class="code">models/  ·  8 gói Argos</text>
+</g>
+<g transform="translate(750,380)">
+ <rect class="card" width="336" height="239" rx="14"/>
+ <text x="23" y="37" class="k">TTS   /   ĐỌC VĂN BẢN</text>
+ <text x="23" y="73" class="code">POST /api/tts</text>
+ <text x="23" y="109" class="h">VieNeuTTS · sherpa-onnx</text>
+ <text x="23" y="141" class="s">25 giọng Việt · 8 giọng VITS</text>
+ <text x="23" y="170" class="s">Văn bản → WAV mono</text>
+ <path d="M23 189h290" stroke="#cfe3dc"/>
+ <text x="23" y="219" class="code">voice/vieneu/ · voice/vits/</text>
+</g>
+<g fill="none" stroke="#995d18" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#gold)">
+ <path d="M202 667v-42"/><path d="M560 667v-42"/><path d="M918 667v-42"/>
+</g>
+<rect x="34" y="667" width="1052" height="70" rx="12" fill="#fcedd5" stroke="#e8c89e"/>
+<text x="60" y="709" class="k" style="fill:#824a14">KHI CÀI ĐẶT HOẶC BUILD</text>
+<text x="358" y="709" class="s" style="fill:#754416">Gói có sẵn trên máy hoặc tải từ GitHub, Argos và Hugging Face</text>
+</svg>

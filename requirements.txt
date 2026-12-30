@@ -1,0 +1,8 @@
+ctranslate2>=4.6,<5
+sentencepiece>=0.2,<0.3
+langdetect==1.0.9
+sacremoses==0.2.0
+subword-nmt==0.3.8
+vieneu==3.9.2
+# Piper voices require the built-in eSpeak NG frontend.
+sherpa-onnx==1.13.8
